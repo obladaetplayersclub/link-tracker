@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.concurrent.Future;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +21,7 @@ public class LinkUpdater {
     private final ThreadPoolTaskExecutor linkUpdaterExecutor;
     private final LinkChecker linkChecker;
 
+    @CacheEvict(value = "list-links", allEntries = true)
     public void update() {
         List<Link> links = linkRepository.findOldest(linkUpdaterProperties.getBatchSize());
         if (links.isEmpty()) return;

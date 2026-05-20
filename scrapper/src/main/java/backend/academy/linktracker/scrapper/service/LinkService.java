@@ -12,6 +12,8 @@ import java.net.URI;
 import java.time.OffsetDateTime;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -21,6 +23,7 @@ public class LinkService {
     private final ChatRepository chatRepository;
     private final List<LinkParser> parsers;
 
+    @CacheEvict(value = "list-links", key = "#chatId")
     public Link add(long chatId, URI url, List<String> tags) {
         if (!chatRepository.exists(chatId)) {
             throw new ChatNotFoundException(chatId);
@@ -35,6 +38,7 @@ public class LinkService {
         return linkRepository.add(chatId, link);
     }
 
+    @CacheEvict(value = "list-links", key = "#chatId")
     public Link remove(long chatId, URI url) {
         if (!chatRepository.exists(chatId)) {
             throw new ChatNotFoundException(chatId);
@@ -45,6 +49,7 @@ public class LinkService {
         return linkRepository.remove(chatId, url);
     }
 
+    @Cacheable(value = "list-links", key = "#chatId")
     public List<Link> findAllByChatId(long chatId) {
         if (!chatRepository.exists(chatId)) {
             throw new ChatNotFoundException(chatId);

@@ -15,6 +15,16 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
+  data:
+    redis:
+      cluster:
+        nodes:
+          - localhost:7000
+          - localhost:7001
+          - localhost:7002
+        max-redirects: 3
+      timeout: 2s
+
 
 app:
   database-access-type: ORM
@@ -38,3 +48,6 @@ app:
     access-token: ${STACKOVERFLOW_ACCESS_KEY} # Use env variable. DO NOT KEEP TOKEN HERE
   github:
     token: ${GITHUB_TOKEN} # Use env variable. DO NOT KEEP TOKEN HERE
+  cache:
+    type: VALKEY
+    list-links-ttl: 5m
