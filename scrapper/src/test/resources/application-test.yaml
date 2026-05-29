@@ -7,6 +7,9 @@ spring:
 
 app:
   database-access-type: SQL
+  cache:
+    type: NONE
+    client-side-caching: false
   message-transport:
     type: HTTP
   kafka:

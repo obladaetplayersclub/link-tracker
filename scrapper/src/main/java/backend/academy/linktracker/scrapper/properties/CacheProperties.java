@@ -7,6 +7,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class CacheProperties {
     private CacheType cacheType = CacheType.NONE;
     private Duration listLinksTtl = Duration.ofMinutes(5);
+    private boolean clientSideCaching = false;
+    private long localCacheMaxSize = 1000;
 
     public CacheType getType() {
         return cacheType;
@@ -22,6 +24,22 @@ public class CacheProperties {
 
     public void setListLinksTtl(Duration listLinksTtl) {
         this.listLinksTtl = listLinksTtl;
+    }
+
+    public boolean isClientSideCaching() {
+        return clientSideCaching;
+    }
+
+    public void setClientSideCaching(boolean clientSideCaching) {
+        this.clientSideCaching = clientSideCaching;
+    }
+
+    public long getLocalCacheMaxSize() {
+        return localCacheMaxSize;
+    }
+
+    public void setLocalCacheMaxSize(long localCacheMaxSize) {
+        this.localCacheMaxSize = localCacheMaxSize;
     }
 
     public enum CacheType {

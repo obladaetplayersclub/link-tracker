@@ -136,8 +136,120 @@ services:
     networks:
       - link-tracker
 
+  valkey-node-0:
+    ports:
+      - "6000:6379"
+    image: docker.io/bitnamilegacy/valkey-cluster:8.1.3-debian-12-r3
+    volumes:
+        - valkey-cluster_data-0:/bitnami/valkey/data
+    environment:
+        - 'ALLOW_EMPTY_PASSWORD=yes'
+        - 'VALKEY_NODES=valkey-node-0 valkey-node-1 valkey-node-2 valkey-node-3 valkey-node-4 valkey-node-5'
+        - 'VALKEY_CLUSTER_ANNOUNCE_IP=127.0.0.1'
+        - 'VALKEY_CLUSTER_ANNOUNCE_PORT=6000'
+    networks:
+      - link-tracker
+
+  valkey-node-1:
+    ports:
+      - "7001:6379"
+    image: docker.io/bitnamilegacy/valkey-cluster:8.1.3-debian-12-r3
+    volumes:
+      - valkey-cluster_data-1:/bitnami/valkey/data
+    environment:
+      - 'ALLOW_EMPTY_PASSWORD=yes'
+      - 'VALKEY_NODES=valkey-node-0 valkey-node-1 valkey-node-2 valkey-node-3 valkey-node-4 valkey-node-5'
+      - 'VALKEY_CLUSTER_ANNOUNCE_IP=127.0.0.1'
+      - 'VALKEY_CLUSTER_ANNOUNCE_PORT=6001'
+    networks:
+      - link-tracker
+
+  valkey-node-2:
+    ports:
+      - "6002:6379"
+    image: docker.io/bitnamilegacy/valkey-cluster:8.1.3-debian-12-r3
+    volumes:
+      - valkey-cluster_data-2:/bitnami/valkey/data
+    environment:
+      - 'ALLOW_EMPTY_PASSWORD=yes'
+      - 'VALKEY_NODES=valkey-node-0 valkey-node-1 valkey-node-2 valkey-node-3 valkey-node-4 valkey-node-5'
+      - 'VALKEY_CLUSTER_ANNOUNCE_IP=127.0.0.1'
+      - 'VALKEY_CLUSTER_ANNOUNCE_PORT=6002'
+    networks:
+      - link-tracker
+
+  valkey-node-3:
+    ports:
+      - "6003:6379"
+    image: docker.io/bitnamilegacy/valkey-cluster:8.1.3-debian-12-r3
+    volumes:
+      - valkey-cluster_data-3:/bitnami/valkey/data
+    environment:
+      - 'ALLOW_EMPTY_PASSWORD=yes'
+      - 'VALKEY_NODES=valkey-node-0 valkey-node-1 valkey-node-2 valkey-node-3 valkey-node-4 valkey-node-5'
+      - 'VALKEY_CLUSTER_ANNOUNCE_IP=127.0.0.1'
+      - 'VALKEY_CLUSTER_ANNOUNCE_PORT=6003'
+    networks:
+      - link-tracker
+
+  valkey-node-4:
+    ports:
+      - "6004:6379"
+    image: docker.io/bitnamilegacy/valkey-cluster:8.1.3-debian-12-r3
+    volumes:
+      - valkey-cluster_data-4:/bitnami/valkey/data
+    environment:
+      - 'ALLOW_EMPTY_PASSWORD=yes'
+      - 'VALKEY_NODES=valkey-node-0 valkey-node-1 valkey-node-2 valkey-node-3 valkey-node-4 valkey-node-5'
+      - 'VALKEY_CLUSTER_ANNOUNCE_IP=127.0.0.1'
+      - 'VALKEY_CLUSTER_ANNOUNCE_PORT=6004'
+    networks:
+      - link-tracker
+
+  valkey-node-5:
+    ports:
+      - "6005:6379"
+    image: docker.io/bitnamilegacy/valkey-cluster:8.1.3-debian-12-r3
+    volumes:
+      - valkey-cluster_data-5:/bitnami/valkey/data
+    depends_on:
+      - valkey-node-0
+      - valkey-node-1
+      - valkey-node-2
+      - valkey-node-3
+      - valkey-node-4
+    environment:
+      - 'ALLOW_EMPTY_PASSWORD=yes'
+      - 'VALKEY_NODES=valkey-node-0 valkey-node-1 valkey-node-2 valkey-node-3 valkey-node-4 valkey-node-5'
+      - 'VALKEY_CLUSTER_CREATOR=yes'
+      - 'VALKEY_CLUSTER_REPLICAS=1'
+      - 'VALKEY_CLUSTER_ANNOUNCE_PORT=6005'
+      - 'VALKEY_CLUSTER_ANNOUNCE_IP=127.0.0.1'
+    networks:
+      - link-tracker
+
+  valkey-standalone:
+    image: docker.io/bitnamilegacy/valkey:8.1.3-debian-12-r3
+    container_name: valkey-standalone
+    ports:
+      - "6379:6379"
+    environment:
+      - 'ALLOW_EMPTY_PASSWORD=yes'
+    volumes:
+      - valkey-standalone-data:/bitnami/valkey/data
+    networks:
+      - link-tracker
+
+
 volumes:
+  valkey-standalone-data:
   postgres-data:
+  valkey-cluster_data-0:
+  valkey-cluster_data-1:
+  valkey-cluster_data-2:
+  valkey-cluster_data-3:
+  valkey-cluster_data-4:
+  valkey-cluster_data-5:
 
 networks:
   link-tracker:
