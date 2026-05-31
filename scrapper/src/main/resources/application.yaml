@@ -27,8 +27,6 @@ app:
   link-updater:
     batch-size: 100
     thread-count: 4
-  message-transport:
-    type: KAFKA
   kafka:
     bootstrap-servers: localhost:9092,localhost:9094,localhost:9096
     topic: link-updates
@@ -49,3 +47,67 @@ app:
     list-links-ttl: 5m
     client-side-caching: true
     local-cache-max-size: 1000
+  rate-limit:
+    capacity: 100
+    refill-period: 1m
+  http-client:
+    github:
+      connect-timeout: 2s
+      read-timeout: 5s
+    stackoverflow:
+      connect-timeout: 2s
+      read-timeout: 5s
+    bot:
+      connect-timeout: 2s
+      read-timeout: 3s
+
+resilience4j:
+  retry:
+    instances:
+      github:
+        max-attempts: 3
+        wait-duration: 500ms
+        retry-exceptions:
+          - org.springframework.web.client.HttpServerErrorException
+          - org.springframework.web.client.ResourceAccessException
+          - java.io.IOException
+      stackoverflow:
+        max-attempts: 3
+        wait-duration: 500ms
+        retry-exceptions:
+          - org.springframework.web.client.HttpServerErrorException
+          - org.springframework.web.client.ResourceAccessException
+          - java.io.IOException
+      bot:
+        max-attempts: 3
+        wait-duration: 500ms
+        retry-exceptions:
+          - org.springframework.web.client.HttpServerErrorException
+          - org.springframework.web.client.ResourceAccessException
+          - java.io.IOException
+  circuitbreaker:
+    instances:
+      github:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+      stackoverflow:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+      bot:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true

@@ -9,7 +9,6 @@ import java.util.Map;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.LongSerializer;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,7 +19,6 @@ import org.springframework.kafka.core.ProducerFactory;
 
 @Configuration
 @EnableConfigurationProperties(KafkaProperties.class)
-@ConditionalOnProperty(name = "app.message-transport.type", havingValue = "KAFKA")
 public class KafkaConfig {
 
     private final KafkaProperties kafkaProperties;

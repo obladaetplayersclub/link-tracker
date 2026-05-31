@@ -1,11 +1,10 @@
 package backend.academy.linktracker.scrapper.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import backend.academy.linktracker.scrapper.kafka.KafkaContainersConfiguration;
+import backend.academy.linktracker.scrapper.service.resilience.ResilientMessageSender;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
@@ -15,26 +14,21 @@ import org.springframework.test.context.TestPropertySource;
 @SpringBootTest
 @ActiveProfiles("test")
 @TestPropertySource(
-        properties = {
-            "app.message-transport.type=KAFKA",
-            "app.kafka.topic=link-updates-test",
-            "app.kafka.partitions=1",
-            "app.kafka.replication-factor=1"
-        })
+        properties = {"app.kafka.topic=link-updates-test", "app.kafka.partitions=1", "app.kafka.replication-factor=1"})
 class KafkaMessageSenderSelectionTest extends KafkaContainersConfiguration {
 
     @Autowired
     private ApplicationContext context;
 
     @Test
-    void kafkaTransport_shouldLoadKafkaMessageSender() {
-        MessageSender sender = context.getBean(MessageSender.class);
-        assertThat(sender).isInstanceOf(KafkaMessageSender.class);
+    void kafkaMessageSender_isAvailableAsFallback() {
+        KafkaMessageSender kafkaSender = context.getBean(KafkaMessageSender.class);
+        assertThat(kafkaSender).isNotNull();
     }
 
     @Test
-    void kafkaTransport_shouldNotLoadHttpMessageSender() {
-        assertThatThrownBy(() -> context.getBean(HttpMessageSender.class))
-                .isInstanceOf(NoSuchBeanDefinitionException.class);
+    void resilientMessageSender_isPrimary() {
+        MessageSender primary = context.getBean(MessageSender.class);
+        assertThat(primary).isInstanceOf(ResilientMessageSender.class);
     }
 }

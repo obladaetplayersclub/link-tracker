@@ -10,11 +10,11 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
-import backend.academy.linktracker.scrapper.client.StackOverflowClient;
 import backend.academy.linktracker.scrapper.client.dto.StackOverflow.StackOverflowAnswer;
 import backend.academy.linktracker.scrapper.client.dto.StackOverflow.StackOverflowAnswerResponse;
 import backend.academy.linktracker.scrapper.client.dto.StackOverflow.StackOverflowUser;
 import backend.academy.linktracker.scrapper.properties.StackoverflowProperties;
+import backend.academy.linktracker.scrapper.service.resilience.ResilientStackOverflowClient;
 import java.net.URI;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -29,7 +29,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class StackOverflowLinkParserTest {
 
     @Mock
-    private StackOverflowClient stackOverflowClient;
+    private ResilientStackOverflowClient stackOverflowClient;
 
     @Mock
     private StackoverflowProperties stackoverflowProperties;

@@ -7,9 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
-import backend.academy.linktracker.scrapper.client.GitHubClient;
 import backend.academy.linktracker.scrapper.client.dto.GitHub.GitHubRepoResponse;
 import backend.academy.linktracker.scrapper.client.dto.GitHub.GitHubUser;
+import backend.academy.linktracker.scrapper.service.resilience.ResilientGitHubClient;
 import java.net.URI;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -24,7 +24,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class GitHubLinkParserTest {
 
     @Mock
-    private GitHubClient gitHubClient;
+    private ResilientGitHubClient gitHubClient;
 
     @InjectMocks
     private GitHubLinkParser parser;

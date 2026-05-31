@@ -1,9 +1,9 @@
 package backend.academy.linktracker.scrapper.parser;
 
-import backend.academy.linktracker.scrapper.client.StackOverflowClient;
 import backend.academy.linktracker.scrapper.client.dto.StackOverflow.StackOverflowAnswer;
 import backend.academy.linktracker.scrapper.client.dto.StackOverflow.StackOverflowAnswerResponse;
 import backend.academy.linktracker.scrapper.properties.StackoverflowProperties;
+import backend.academy.linktracker.scrapper.service.resilience.ResilientStackOverflowClient;
 import java.net.URI;
 import java.time.Instant;
 import java.time.OffsetDateTime;
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class StackOverflowLinkParser implements LinkParser {
     private static final int PREVIEW_MAX_LENGTH = 200;
-    private final StackOverflowClient stackOverflowClient;
+    private final ResilientStackOverflowClient stackOverflowClient;
     private final StackoverflowProperties stackoverflowProperties;
 
     @Override

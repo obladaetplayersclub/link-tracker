@@ -1,7 +1,7 @@
 package backend.academy.linktracker.scrapper.parser;
 
-import backend.academy.linktracker.scrapper.client.GitHubClient;
 import backend.academy.linktracker.scrapper.client.dto.GitHub.GitHubRepoResponse;
+import backend.academy.linktracker.scrapper.service.resilience.ResilientGitHubClient;
 import java.net.URI;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class GitHubLinkParser implements LinkParser {
     private static final int PREVIEW_MAX_LENGTH = 200;
-    private final GitHubClient gitHubClient;
+    private final ResilientGitHubClient gitHubClient;
 
     @Override
     public boolean supports(URI url) {
