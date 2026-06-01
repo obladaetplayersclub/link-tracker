@@ -12,24 +12,25 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@SuppressWarnings({"PMD.UnusedPrivateMethod", "PMD.UnusedFormalParameter"})
 public class ResilientStackOverflowClient {
     private final StackOverflowClient delegate;
 
-    @CircuitBreaker(name = "stackoverflow", fallbackMethod = "getQuestionFallback")
-    @Retry(name = "stackoverflow")
+    @CircuitBreaker(name = "stackoverflow")
+    @Retry(name = "stackoverflow", fallbackMethod = "getQuestionFallback")
     public StackOverflowQuestionResponse getQuestion(long id, String site, String key, String accessToken) {
         return delegate.getQuestion(id, site, key, accessToken);
     }
 
-    @CircuitBreaker(name = "stackoverflow", fallbackMethod = "getCommentsFallback")
-    @Retry(name = "stackoverflow")
+    @CircuitBreaker(name = "stackoverflow")
+    @Retry(name = "stackoverflow", fallbackMethod = "getCommentsFallback")
     public StackOverflowAnswerResponse getComments(
             long id, String site, String key, String accessToken, long fromdate) {
         return delegate.getComments(id, site, key, accessToken, fromdate);
     }
 
-    @CircuitBreaker(name = "stackoverflow", fallbackMethod = "getAnswersFallback")
-    @Retry(name = "stackoverflow")
+    @CircuitBreaker(name = "stackoverflow")
+    @Retry(name = "stackoverflow", fallbackMethod = "getAnswersFallback")
     public StackOverflowAnswerResponse getAnswers(long id, String site, String key, String accessToken, long fromdate) {
         return delegate.getAnswers(id, site, key, accessToken, fromdate);
     }

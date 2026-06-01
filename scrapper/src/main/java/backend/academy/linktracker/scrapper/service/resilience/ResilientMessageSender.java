@@ -15,14 +15,15 @@ import org.springframework.stereotype.Service;
 @Service
 @Primary
 @RequiredArgsConstructor
+@SuppressWarnings({"PMD.UnusedPrivateMethod", "PMD.UnusedFormalParameter"})
 public class ResilientMessageSender implements MessageSender {
 
     private final HttpMessageSender httpSender;
     private final KafkaMessageSender kafkaSender;
 
     @Override
-    @CircuitBreaker(name = "bot", fallbackMethod = "sendViaKafka")
-    @Retry(name = "bot")
+    @CircuitBreaker(name = "bot")
+    @Retry(name = "bot", fallbackMethod = "sendViaKafka")
     public void send(LinkUpdate linkUpdate) {
         httpSender.send(linkUpdate);
     }

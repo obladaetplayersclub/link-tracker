@@ -29,3 +29,6 @@ app:
     base-url: http://localhost
     key: test-key
     access-token: test-access-token
+  rate-limit:
+    capacity: 100000
+    refill-period: 1m

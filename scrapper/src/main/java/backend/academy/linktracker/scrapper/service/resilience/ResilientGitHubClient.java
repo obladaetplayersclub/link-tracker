@@ -12,18 +12,19 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@SuppressWarnings({"PMD.UnusedPrivateMethod", "PMD.UnusedFormalParameter"})
 public class ResilientGitHubClient {
 
     private final GitHubClient delegate;
 
-    @CircuitBreaker(name = "github", fallbackMethod = "getRepositoryFallback")
-    @Retry(name = "github")
+    @CircuitBreaker(name = "github")
+    @Retry(name = "github", fallbackMethod = "getRepositoryFallback")
     public GitHubRepoResponse getRepository(String owner, String repo) {
         return delegate.getRepository(owner, repo);
     }
 
-    @CircuitBreaker(name = "github", fallbackMethod = "getIssuesFallback")
-    @Retry(name = "github")
+    @CircuitBreaker(name = "github")
+    @Retry(name = "github", fallbackMethod = "getIssuesFallback")
     public List<GitHubRepoResponse.GitHubIssueResponse> getIssues(String owner, String repo, String since) {
         return delegate.getIssues(owner, repo, since);
     }
@@ -32,6 +33,7 @@ public class ResilientGitHubClient {
         log.atWarn()
                 .addKeyValue("owner", owner)
                 .addKeyValue("repo", repo)
+                .addKeyValue("exception_class", t.getClass().getName())
                 .setCause(t)
                 .log("GitHub unavailable, returning null repo");
         return null;
